@@ -44,6 +44,7 @@ h4 a{color:inherit;text-decoration-color:var(--line)}
 sup{line-height:0;font-size:.75em}
 .venue{color:var(--ink)}
 .venue em{font-family:var(--serif);font-size:15.5px}
+.venue em[lang=zh]{font-style:normal}
 .tag{margin-left:10px;color:var(--wine);font-size:13.5px;font-weight:500}
 .paper>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px}
 .paper h4,.paper .by,.paper .panel{grid-column:1/-1}
