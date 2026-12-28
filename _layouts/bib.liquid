@@ -179,13 +179,20 @@
       {% include hook/bib.liquid %}
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
+    {% assign entrynote = entry.note | strip %}
+    {% if entrytype_text == "" and entrynote != "" %}
+      {% comment %} No journal yet (e.g. revise and resubmit): show the note and the year on one line {% endcomment %}
+      {% assign entrytype = entrynote %}
+      {% assign entrytype_text = entrynote %}
+      {% assign entrynote = "" %}
+    {% endif %}
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
     <div class="periodical">
       {{ periodical | strip }}
     </div>
-    <div class="periodical">
-      {{ entry.note | strip }}
-    </div>
+    {% if entrynote != "" %}
+      <div class="periodical">{{ entrynote }}</div>
+    {% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">
