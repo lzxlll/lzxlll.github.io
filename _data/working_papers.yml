@@ -1,0 +1,21 @@
+# Shown on both websites. Edit here once.
+- status: Under Review
+  papers:
+    - title: "Data Technology and the Organization of Crime"
+      with: "with Yao-yu Chih"
+    - title: "Data Technology and Asymmetric Vertical Integration: Evidence from Large-Scale Job Postings"
+      with: "Solo Authored"
+    - title: "Machines among Strangers: How Social Trust Reorients Firms' AI Adoption"
+      with: "with Han Jiang, Liang Chen & Zhiyuan Chen"
+    - title: "Technology Adoption and the Scaling of Work Inside Firms"
+      with: "with Zhiyuan Chen & Xiangyu Feng"
+    - title: "Losing to a Number: When the Ranking Becomes the Evidence"
+      with: "with Yao-yu Chih"
+- status: Work in Progress
+  papers:
+    - title: "Too Far and Too Dangerous: How Consumers Respond to Travel Time and Crime"
+      with: "with Yao-yu Chih & Sun Lee"
+    - title: "The Disclosure Trap: Cost Transparency as Market Design"
+      with: "with Yao-yu Chih"
+    - title: "Human Capital Adjustment in Mergers and Acquisitions"
+      with: "with Zhiyuan Chen & Fuxin Zhai"

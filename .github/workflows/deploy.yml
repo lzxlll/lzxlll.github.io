@@ -91,6 +91,10 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Build zxliu-econ.com from the same content 🔧
+        run: |
+          export JEKYLL_ENV=production
+          bundle exec jekyll build --config _config.yml,_config.econ.yml -d _site/econ
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4

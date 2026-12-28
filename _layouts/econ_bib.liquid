@@ -1,0 +1,30 @@
+---
+---
+<article class="paper" id="{{ entry.key }}">
+  <p class="when">{{ entry.year }}</p>
+  <div>
+    <h4>
+      {%- if entry.html -%}<a href="{{ entry.html }}">{{ entry.title }}</a>{%- else -%}{{ entry.title }}{%- endif -%}
+    </h4>
+    <p class="by">
+      {%- for author in entry.author_array -%}
+        {%- assign last_plain = author.last | regex_replace: '[*]', '' -%}
+        {%- capture name -%}{{ author.first }} {{ last_plain }}{% if author.last contains '*' %}<sup>*</sup>{% endif %}{%- endcapture -%}
+        {%- if forloop.first == false -%}
+          {%- if forloop.length > 2 -%},{%- endif -%}{{ ' ' }}{%- if forloop.last -%}and {{ '' }}{%- endif -%}
+        {%- endif -%}
+        {%- if site.scholar.last_name contains last_plain and site.scholar.first_name contains author.first -%}<b>{{ name }}</b>{%- else -%}{{ name }}{%- endif -%}
+      {%- endfor -%}
+    </p>
+    <p class="venue">
+      {%- if entry.journal -%}<em{% if entry.key == 'liu2026patent_quality' %} lang="zh"{% endif %}>{{ entry.journal }}</em>{% if entry.number %}, No. {{ entry.number }}{% endif %}{%- else -%}{{ entry.note }}{%- endif -%}
+      {%- if entry.annotation -%}<span class="tag">{{ entry.annotation }}</span>{%- endif -%}
+    </p>
+    <p class="acts">
+      {%- if entry.abstract -%}<button type="button" aria-expanded="false" aria-controls="{{ entry.key }}-abs">Abstract</button>{%- endif -%}
+      {%- if entry.bibtex_show -%}<button type="button" aria-expanded="false" aria-controls="{{ entry.key }}-bib">Cite</button>{%- endif -%}
+    </p>
+    {% if entry.abstract %}<div class="panel" id="{{ entry.key }}-abs" hidden><p>{{ entry.abstract }}</p></div>{% endif %}
+    {% if entry.bibtex_show %}<div class="panel" id="{{ entry.key }}-bib" hidden><pre>{{ entry.bibtex | hideCustomBibtex | strip | escape }}</pre></div>{% endif %}
+  </div>
+</article>

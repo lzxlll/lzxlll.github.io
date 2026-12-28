@@ -1,0 +1,48 @@
+# Settings for zxliu-econ.com, a second website built from the same content as lzxlll.github.io.
+# Built on top of _config.yml:  jekyll build --config _config.yml,_config.econ.yml -d _site/econ
+# Design: _econ/, _layouts/econ_bib.liquid and _includes/econ/. Content is shared (_data, _bibliography, _news, _teachings, _includes/content).
+url: https://zxliu-econ.com
+include: ["_econ"]
+exclude:
+  - bin/
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - package.json
+  - purgecss.config.js
+  - requirements.txt
+  - README.md
+  - _site
+  - assets/audio
+  - assets/bibliography
+  - assets/css
+  - assets/fonts
+  - assets/html
+  - assets/img/publication_preview
+  - assets/img/book_covers
+  - assets/img/[0-9]*.jpg
+  - assets/img/prof_pic_color.png
+  - assets/img/rhino.png
+  - assets/img/template_error.png
+  - assets/js
+  - assets/json
+  - assets/plotly
+  - assets/rendercv
+  - assets/selfhosted
+  - assets/video
+  - assets/webfonts
+collections:
+  news:
+    output: false
+  teachings:
+    output: false
+pagination:
+  enabled: false
+plugins:
+  - jekyll-3rd-party-libraries
+  - jekyll-get-json
+  - jekyll-link-attributes
+  - jekyll-regex-replace
+  - jekyll/scholar
+  - jekyll-sitemap
+  - jekyll-socials

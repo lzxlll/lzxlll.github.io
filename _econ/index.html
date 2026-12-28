@@ -1,0 +1,114 @@
+---
+layout: null
+permalink: /
+---
+{%- assign cv = site.data.cv.cv -%}
+{%- assign social = site.data.socials -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ cv.name }}, {{ cv.label }}</title>
+<meta name="description" content="{{ cv.summary | escape }}">
+<link rel="canonical" href="{{ site.url }}/">
+<meta property="og:title" content="{{ cv.name }}">
+<meta property="og:description" content="{{ cv.summary | escape }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/prof_pic.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231b3a61'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23fff'%3EZL%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/econ/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>{% include econ/style.css %}</style>
+</head>
+<body>
+<a class="skip" href="#research">Skip to research</a>
+<div class="shell">
+<header class="rail">
+  <div class="id">
+    <img src="assets/img/prof_pic.jpg" alt="Portrait of {{ cv.name }}" width="730" height="534">
+    <div>
+      <h1>{{ cv.name }}</h1>
+      <p class="role">{{ cv.label }}<br><a href="{{ cv.sections.Experience[0].url }}">{{ cv.sections.Experience[0].company }}</a><br>{{ cv.location }}</p>
+      <a class="mail" href="mailto:{{ social.email }}">{{ social.email }}</a>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#grants">Grants and awards</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#cv">CV</a>
+  </nav>
+  <div class="links">
+    <a href="https://scholar.google.com/citations?user={{ social.scholar_userid }}">Google Scholar</a>
+    <a href="https://orcid.org/{{ social.orcid_id }}">ORCID</a>
+    <a href="https://www.researchgate.net/profile/{{ social.research_gate_profile }}/">ResearchGate</a>
+    <a href="https://github.com/{{ social.github_username }}">GitHub</a>
+  </div>
+</header>
+<main>
+  <section id="about">
+    <div class="lede">{% capture bio %}{% include content/bio.md %}{% endcapture %}{{ bio | markdownify }}</div>
+    <div class="news">
+      <h3>News</h3>
+      {% assign news = site.news | reverse %}{% for item in news limit: 5 %}
+      <div class="row"><p class="when">{{ item.date | date: '%b %-d, %Y' }}</p><div>{{ item.content | markdownify }}</div></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="research">
+    <h2>Research</h2>
+    <h3>Revise and resubmit</h3>
+    {% bibliography --query @unpublished --group_by none --template econ_bib %}
+    <h3>Published papers <small><sup>*</sup> Corresponding author</small></h3>
+    {% bibliography --query @article --group_by none --template econ_bib %}
+    <h3>Working papers</h3>
+    <div>
+    {% for group in site.data.working_papers %}{% for paper in group.papers %}
+    <div class="row"><p class="when">{% if forloop.first %}{{ group.status | capitalize }}{% endif %}</p><div><h4>{{ paper.title }}</h4><p class="by">{{ paper.with | replace: '&', 'and' }}</p></div></div>
+    {% endfor %}{% endfor %}
+    </div>
+  </section>
+
+  <section id="grants">
+    <h2>Grants and awards</h2>
+    {% for item in site.data.grants %}
+    <div class="row"><p class="when">{{ item.category }}</p><div><h4>{{ item.title }}</h4><p class="note">{{ item.details }}</p></div></div>
+    {% endfor %}
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching</h2>
+    {% assign courses = site.teachings | sort: 'importance' %}{% assign schools = courses | map: 'category' | uniq %}
+    {% for school in schools %}
+    <h3>{{ school }}</h3>
+    <div>{% for c in courses %}{% if c.category == school %}
+    <div class="courses"><b>{{ c.title }} {{ c.sessions }}</b><span>{{ c.level }}</span><span>{{ c.period }}</span></div>
+    {% endif %}{% endfor %}</div>
+    {% endfor %}
+  </section>
+
+  <section id="cv">
+    <div class="head"><h2>CV</h2><a class="cvlink" href="assets/pdf/Zexuan_Liu_CV.pdf">Download the full CV (PDF)</a></div>
+    <h3>Appointments</h3>
+    <div>{% for job in cv.sections.Experience %}
+    <div class="row"><p class="when">{{ job.start_date }}–{{ job.end_date | default: 'Present' }}</p><div><h4>{{ job.company }}</h4><p class="note">{{ job.position }}, {{ job.location }}</p></div></div>
+    {% endfor %}</div>
+    <h3>Methods and languages</h3>
+    <div>{% for s in cv.sections.Skills %}
+    <div class="row"><p class="when">Methods</p><p>{{ s.keywords }}</p></div>{% endfor %}
+    <div class="row"><p class="when">Languages</p><p>{% for l in cv.sections.Languages %}{{ l.name }}: {{ l.summary | downcase }}{% unless forloop.last %}; {% endunless %}{% endfor %}</p></div></div>
+  </section>
+  <footer>© {{ site.time | date: '%Y' }} {{ cv.name }}</footer>
+</main>
+</div>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('button[aria-controls]');if(!b)return;var open=b.getAttribute('aria-expanded')!=='true';
+b.parentNode.querySelectorAll('button').forEach(function(x){var on=x===b&&open;x.setAttribute('aria-expanded',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})});
+(function(){var links=[].slice.call(document.querySelectorAll('.nav a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function mark(){var i=0;secs.forEach(function(s,k){if(s.getBoundingClientRect().top<innerHeight*.3)i=k});if(innerHeight+scrollY>=document.body.scrollHeight-4)i=secs.length-1;
+links.forEach(function(a,k){k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}
+addEventListener('scroll',mark,{passive:true});mark()})();
+</script>
+</body>
+</html>
