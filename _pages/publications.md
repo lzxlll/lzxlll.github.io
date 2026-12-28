@@ -29,19 +29,17 @@ nav_order: 2
 
 **Under Review**
 
-- **Data Technology and the Organization of Crime** (with Yao-yu Chih, Texas State University)
+- **Data Technology and the Organization of Crime** (with Yao-yu Chih)
 - **Data Technology and Asymmetric Vertical Integration: Evidence from Large-Scale Job Postings** (Solo Authored)
-- **Machines among Strangers: How Social Trust Reorients Firms' AI Adoption** (with Han Jiang, Chinese University of Hong Kong, Shenzhen; Liang Chen, Singapore Management University; & Zhiyuan Chen, Renmin University of China)
-- **Technology Adoption and the Scaling of Work Inside Firms** (with Zhiyuan Chen, Renmin University of China & Xiangyu Feng, Xiamen University)
-- **Losing to a Number: When the Ranking Becomes the Evidence** (with Yao-yu Chih, Texas State University)
+- **Machines among Strangers: How Social Trust Reorients Firms' AI Adoption** (with Han Jiang, Liang Chen & Zhiyuan Chen)
+- **Technology Adoption and the Scaling of Work Inside Firms** (with Zhiyuan Chen & Xiangyu Feng)
+- **Losing to a Number: When the Ranking Becomes the Evidence** (with Yao-yu Chih)
 
 **Work in Progress**
 
-- **Too Far and Too Dangerous: How Consumers Respond to Travel Time and Crime** (with Yao-yu Chih, Texas State University & Sun Lee, Montclair State University)
-- **The Disclosure Trap: Cost Transparency as Market Design** (with Yao-yu Chih, Texas State University)
-- **AI from the Production Side** (with Zhiyuan Chen, Renmin University of China & Xiao Han, Chinese University of Hong Kong, Shenzhen)
-- **Human Capital Adjustment in Mergers and Acquisitions** (with Zhiyuan Chen, Renmin University of China & Fuxin Zhai, Renmin University of China)
-- **Airline's Response to Temporary and Permanent Shocks** (with Qihong Liu, University of Oklahoma & Davide Proserpio, USC)
+- **Too Far and Too Dangerous: How Consumers Respond to Travel Time and Crime** (with Yao-yu Chih & Sun Lee)
+- **The Disclosure Trap: Cost Transparency as Market Design** (with Yao-yu Chih)
+- **Human Capital Adjustment in Mergers and Acquisitions** (with Zhiyuan Chen & Fuxin Zhai)
 
 ---
 

@@ -2,7 +2,7 @@
   "basics": {
     "name": "Zexuan Liu",
     "label": "Associate Professor in Economics",
-    "email": "zxliu@nau.edu.cn",
+    "email": "zxliuecon@suda.edu.cn",
     "summary": "Associate Professor in Economics at Soochow University. Research on digital economy, labor economics, and industrial organization.",
     "location": {
       "city": "Suzhou",
@@ -21,9 +21,15 @@
   ],
   "work": [
     {
+      "name": "Soochow University",
+      "position": "Associate Professor in Economics",
+      "startDate": "2026"
+    },
+    {
       "name": "Nanjing Audit University",
       "position": "Associate Professor in Economics",
       "startDate": "2020",
+      "endDate": "2026",
       "summary": "Teaching Econometrics and researching digital economy and labor markets."
     }
   ],

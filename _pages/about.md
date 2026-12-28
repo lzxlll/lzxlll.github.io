@@ -11,7 +11,7 @@ profile:
   more_info: >
     <p><a href="https://web.suda.edu.cn/lzx2/">Soochow University</a></p>
     <p>Suzhou, China</p>
-    <p>zxliu@nau.edu.cn</p>
+    <p>zxliuecon@suda.edu.cn</p>
 
 selected_papers: true
 social: true
