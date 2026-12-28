@@ -1,2 +1,0 @@
-<!doctype html><title>dbg</title><pre id=o></pre><script>
-const o=[];for(const t of['webgl','webgl2','experimental-webgl']){let e='';const c=document.createElement('canvas');c.addEventListener('webglcontextcreationerror',x=>e=x.statusMessage);const g=c.getContext(t);o.push(t+': '+(g?g.getParameter(g.VERSION):'none '+e))}document.getElementById('o').textContent=o.join('\n')</script>
