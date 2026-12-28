@@ -34,18 +34,18 @@ const sets=order.map(n=>shapes[n]()),rnd=Float32Array.from({length:N},R);
 const LV=5,ink=['204,227,250','255,143,163'].flatMap(c=>Array.from({length:LV},(_,i)=>`rgba(${c},${(.16+.8*i/(LV-1)).toFixed(2)})`));
 const bx=ink.map(()=>new Float32Array(N*3)),bn=new Int32Array(ink.length);
 const wave=(x,z,T)=>sin(x*1.5+T*.55)*.16+sin(z*2.3-T*.4+x*.7)*.13+sin((x+z)*3.4+T*.8)*.05;
-let W=0,H=0,cur=0,on=true,mx=9,my=9,tx=9,ty=9,px=0,raf=0;
+let W=0,H=0,cur=0,on=true,mx=9,my=9,tx=9,ty=9,px=0,raf=0,step=1,slow=0;
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g2.setTransform(d,0,0,d,0,0);kick()};
 const goal=()=>{const y=scrollY+innerHeight*.5,s=[...stage.querySelectorAll('.hero,.scene')];let v=0;
  for(let i=0;i<s.length-1;i++){const c=s[i].offsetTop+s[i].offsetHeight/2,d=s[i+1].offsetTop+s[i+1].offsetHeight/2;if(y>=c)v=i+Math.min(1,(y-c)/(d-c))}return v};
 const mix=(a,b,k)=>a+(b-a)*k;
-const draw=now=>{raf=0;const T=calm.matches?4:now/1000,target=goal();cur=calm.matches?Math.round(target):mix(cur,target,Math.abs(target-cur)<.0005?1:.09);
+const draw=now=>{raf=0;const t0=performance.now();const T=calm.matches?4:now/1000,target=goal();cur=calm.matches?Math.round(target):mix(cur,target,Math.abs(target-cur)<.0005?1:.09);
  const i=Math.min(order.length-2,Math.floor(cur)),f=Math.min(1,Math.max(0,(cur-i-.18)/.64)),small=W<900,A=sets[i],B=sets[i+1];
  if(tx!==9){mx=mix(mx,tx,.12);my=mix(my,ty,.12)}px=mix(px,tx===9?0:tx/W*2-1,.04);
  const o=i===0?f*f*(3-2*f):1,aim=k=>turn[k]?turn[k][0]+sin(T*.22)*turn[k][1]:0,e=f*f*(3-2*f),rot=mix(aim(order[i]),aim(order[i+1]),e)+px*.18,tilt=mix(.12,.3,o),cr=cos(rot),sr=sin(rot),ct=cos(tilt),st=sin(tilt);
  const zoom=(small?mix(1,.5*Math.min(1,W/H*1.7),o):mix(1,Math.min(1.12,W/H*.68),o))*H*1.05,ox=W*(.5+(small?0:.21*o)),oy=H*(.5-(small?.25*o:0)),near=H*.16;
  bn.fill(0);
- for(let n=0,j=0;n<N;n++,j+=4){
+ for(let n=0,j=0;n<N;n+=step,j+=4*step){
   const r=rnd[n];let m=(f-r*.42)/.58;m=m<0?0:m>1?1:m;m=m*m*(3-2*m);
   let ax=A[j],ay=A[j+1],az=A[j+2];if(i===0)ay+=wave(ax,az,T);
   let x=ax+(B[j]-ax)*m,y=ay+(B[j+1]-ay)*m,z=az+(B[j+2]-az)*m;
@@ -60,6 +60,8 @@ const draw=now=>{raf=0;const T=calm.matches?4:now/1000,target=goal();cur=calm.ma
  }
  g2.clearRect(0,0,W,H);
  for(let c=0;c<ink.length;c++){g2.fillStyle=ink[c];const b=bx[c];g2.beginPath();for(let e=0,M=bn[c]*3;e<M;e+=3){const s=b[e+2];g2.rect(b[e]-s/2,b[e+1]-s/2,s,s)}g2.fill()}
+ // Slow machine: draw half the points
+ slow=performance.now()-t0>11?slow+1:0;if(slow>15&&step<4){step*=2;slow=0}
  if(on&&!document.hidden&&!calm.matches)kick()};
 const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
 new ResizeObserver(size).observe(cv);
@@ -82,6 +84,6 @@ if(matchMedia('(hover:hover)').matches){const c=document.querySelector('.cover')
  const step=()=>{cx+=(x-cx)*.16;cy+=(y-cy)*.16;c.style.transform=`translate(${cx}px,${cy}px)`;img.style.setProperty('--r',Math.max(-9,Math.min(9,(x-cx)*.09))+'deg');raf=row||Math.abs(x-cx)>.5?requestAnimationFrame(step):0};
  document.querySelectorAll('.paper[data-cover]').forEach(p=>{
   p.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;row=p;img.src=p.dataset.cover;if(!c.classList.contains('on')){cx=e.clientX+26;cy=e.clientY-120}c.classList.add('on');if(!raf)raf=requestAnimationFrame(step)});
-  p.addEventListener('pointermove',e=>{x=Math.min(e.clientX+26,innerWidth-190);y=Math.min(Math.max(70,e.clientY-120),innerHeight-260)});
+  p.addEventListener('pointermove',e=>{c.classList.toggle('on',!e.target.closest('.acts'));x=Math.min(e.clientX+26,innerWidth-190);y=Math.min(Math.max(70,e.clientY-120),innerHeight-260)});
   p.addEventListener('pointerleave',()=>{row=null;c.classList.remove('on')})})}
 }
