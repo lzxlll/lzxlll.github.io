@@ -83,7 +83,7 @@ permalink: /
     {% for school in schools %}
     <h3>{{ school }}</h3>
     <div>{% for c in courses %}{% if c.category == school %}
-    <div class="courses"><b>{{ c.title }} {{ c.sessions }}</b><span>{{ c.level }}</span><span>{{ c.period }}</span></div>
+    <div class="courses"><span><b>{{ c.title }}</b><i>{{ c.sessions }}</i></span><span>{{ c.level }}</span><span>{{ c.period }}</span></div>
     {% endif %}{% endfor %}</div>
     {% endfor %}
   </section>
