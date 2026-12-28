@@ -18,7 +18,6 @@ exclude:
   - assets/css
   - assets/fonts
   - assets/html
-  - assets/img/publication_preview
   - assets/img/book_covers
   - assets/img/[0-9]*.jpg
   - assets/img/prof_pic_color.png

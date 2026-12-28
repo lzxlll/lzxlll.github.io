@@ -1,0 +1,30 @@
+# The four animated research panels at the top of zxliu-econ.com.
+# key: the paper's key in _bibliography/papers.bib. Figures come from the papers' abstracts.
+- key: liu2026vertical
+  shape: layers
+  title: Data technology leads firms to integrate vertically
+  figure: 99.32 million
+  figure_note: job postings, matched with registration records for 52.6 million Chinese firms
+  text: When downstream firms adopt data technology, they bring more of their supply chain in-house, especially the stages behind them.
+  caption: Each layer is a stage of production, and the strands are firms joining across stages.
+- key: liu2026scope
+  shape: arcs
+  title: Firms with data technology enter markets they have no experience in
+  figure: 2.3 more
+  figure_note: new markets entered on average by adopters, which also expand about 600 km farther from home
+  text: Data stands in for the slow experience of trial and error, mainly because it reduces uncertainty about unfamiliar markets.
+  caption: The center is a firm's home region, and each arc reaches a new market.
+- key: liu2024computerization
+  shape: block
+  title: Computers reduced unincorporated self-employment
+  figure: 0.79%
+  figure_note: fall in the unincorporated self-employment share for each 1% rise in computerization
+  text: The estimate covers US labor markets from 1990 to 2010 and uses a Bartik instrument.
+  caption: Loose points are people working for themselves, and the block is everyone else at work.
+- key: liu2026patent_quality
+  shape: sheets
+  title: Patent texts reveal the quality of Chinese innovation
+  figure: About 3%
+  figure_note: average contribution of patent quality to China's economic growth over the sample period
+  text: Text similarity between patents gives a better measure of quality than the traditional indicators.
+  caption: Each sheet is a patent, and the method compares what they say.

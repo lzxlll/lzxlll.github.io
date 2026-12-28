@@ -1,11 +1,11 @@
 ---
 ---
-<article class="paper" id="{{ entry.key }}">
+<article class="paper" id="{{ entry.key }}"{% if entry.preview %} data-cover="assets/img/publication_preview/{{ entry.preview }}"{% endif %}>
   <p class="when">{{ entry.year }}</p>
   <div>
-    <h4>
+    <h3>
       {%- if entry.html -%}<a href="{{ entry.html }}">{{ entry.title }}</a>{%- else -%}{{ entry.title }}{%- endif -%}
-    </h4>
+    </h3>
     <p class="by">
       {%- for author in entry.author_array -%}
         {%- assign last_plain = author.last | regex_replace: '[*]', '' -%}
