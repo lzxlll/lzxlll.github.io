@@ -2,11 +2,17 @@ cv:
   name: Zexuan Liu
   label: Associate Professor in Economics
   email: zxliu@nau.edu.cn
-  location: Nanjing, China
-  summary: Associate Professor in Economics at Nanjing Audit University. Research on digital economy, industrial organization, and labor economics.
+  location: Suzhou, China
+  summary: Associate Professor in Economics at Soochow University. Research on digital economy, industrial organization, and labor economics.
 
   sections:
     Experience:
+      - company: Soochow University
+        position: Associate Professor, Business School
+        url: https://web.suda.edu.cn/lzx2/
+        location: Suzhou, China
+        start_date:
+        end_date:
       - company: Nanjing Audit University
         position: Associate Professor, Joint Research Institute
         location: Nanjing, China
